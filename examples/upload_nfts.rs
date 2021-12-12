@@ -25,12 +25,12 @@ async fn main() -> CommandResult {
 
     // Generate images and metadata.
     println!("\n\nCreating images...\n");
-    let temp_dir = files_setup(10, 600, 44, "Arloader NFT", 28.0)?;
+    let temp_dir = files_setup(10, 600, 44, "Arloader NFT", 56.0)?;
 
     if true {
         command_upload_nfts(
             &arweave,
-            &format!("{}/[0-9].png", temp_dir.display().to_string()),
+            &format!("{}/*.png", temp_dir.display().to_string()),
             10_000_000,
             REWARD_MULTIPLIER,
             None,
@@ -51,8 +51,9 @@ fn files_setup(
     font_size: f32,
 ) -> Result<PathBuf, Error> {
     let temp_dir = PathBuf::from("target/examples/upload_nfts");
+    fs::create_dir_all(&temp_dir)?;
 
-    let font = Vec::from(include_bytes!("../tests/fixtures/DejaVuSans.ttf") as &[u8]);
+    let font = Vec::from(include_bytes!("../tests/fixtures/OpenSans-Semibold.ttf") as &[u8]);
     let font = Font::try_from_vec(font).unwrap();
     let mut rng = rand::thread_rng();
 
@@ -106,6 +107,7 @@ fn generate_image(
     imgbuf.save(file_path).unwrap();
 }
 
+//https://github.com/wcygan/turtle/blob/master/src/algorithms/julia_fractal.rs
 fn generate_julia_fractal(size: u32, cx: f64, cy: f64, iters: usize) -> image::RgbImage {
     let mut image = image::ImageBuffer::new(size, size);
     let c = num_complex::Complex64::new(cx as f64, cy);
